@@ -1,0 +1,5 @@
+# files to exclude from the .vsix package — keeps the extension small
+src/
+tsconfig.json
+.vscodeignore
+*.map

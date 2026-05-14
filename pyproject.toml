@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gemcode"
+version = "0.1.0"
+description = "a local coding assistant powered by gemma via ollama"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "gemcode contributors" }]
+keywords = ["llm", "coding-assistant", "ollama", "gemma", "ai", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    # cli framework — typer gives us commands like `gemcode init`, `gemcode chat`
+    "typer>=0.12",
+    # rich is typer's companion for pretty terminal output, progress bars, panels
+    "rich>=13",
+    # httpx is a modern async-capable http client — we use it to talk to ollama's REST api
+    "httpx>=0.27",
+    # tree-sitter core bindings — lets us parse source files into syntax trees
+    "tree-sitter>=0.23",
+    # pre-built grammar for python. we add more languages here as we support them
+    "tree-sitter-python>=0.23",
+    "tree-sitter-javascript>=0.23",
+    "tree-sitter-typescript>=0.23",
+    # numpy for cosine similarity math when doing semantic search
+    "numpy>=1.26",
+    # prompt_toolkit gives us a nice interactive input line (history, ctrl+c handling)
+    "prompt_toolkit>=3.0",
+]
+
+[project.optional-dependencies]
+# dev extras: install with `pip install -e ".[dev]"`
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.urls]
+# these show up on the pypi project page
+Homepage = "https://github.com/yourusername/gemcode"
+Issues = "https://github.com/yourusername/gemcode/issues"
+
+[project.scripts]
+# this is what lets the user type `gemcode` in the terminal after `pip install gemcode`
+gemcode = "gemcode.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gemcode"]
+
+# exclude the vscode extension and test fixtures from the wheel —
+# they're only useful in the source repo, not the installed package
+exclude = ["vscode-gemcode/", "tests/"]
+
+[tool.pytest.ini_options]
+# asyncio_mode = "auto" would let us skip @pytest.mark.asyncio decorators,
+# but we don't have async tests yet so leave it at the default
+testpaths = ["tests"]
